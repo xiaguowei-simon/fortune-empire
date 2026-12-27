@@ -1,0 +1,425 @@
+.boardViewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: min(740px, calc(100dvh - 128px));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid rgba(212, 175, 55, 0.65);
+  background: #0a1728;
+  box-shadow: 0 18px 46px rgba(4, 10, 20, 0.52), inset 0 0 0 1px rgba(255, 245, 214, 0.15);
+  touch-action: none;
+  user-select: none;
+}
+
+.boardCanvas {
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 0.14s ease-out;
+}
+
+.boardGrid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.45fr repeat(9, 1fr) 1.45fr;
+  grid-template-rows: 1.45fr repeat(9, 1fr) 1.45fr;
+  background: var(--felt-border);
+  gap: 1px;
+  padding: 2px;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: linear-gradient(180deg, #faf6ea 0%, #f1e9d4 100%);
+  color: var(--ink-900);
+  overflow: hidden;
+  text-align: center;
+  min-width: 0;
+  min-height: 0;
+  transition: filter 0.14s ease, box-shadow 0.14s ease;
+}
+
+.tile:hover {
+  filter: brightness(1.04);
+  z-index: 4;
+  box-shadow: inset 0 0 0 2px var(--gold-500);
+}
+
+.tileCorner {
+  background: linear-gradient(135deg, #f9f3e2 0%, #e7dcc0 100%);
+}
+
+.tileBottom {
+  flex-direction: column;
+}
+
+.tileTop {
+  flex-direction: column-reverse;
+}
+
+.tileLeft {
+  flex-direction: row-reverse;
+}
+
+.tileRight {
+  flex-direction: row;
+}
+
+.colorBand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tileBottom .colorBand,
+.tileTop .colorBand {
+  width: 100%;
+  height: 22%;
+  min-height: 10px;
+}
+
+.tileLeft .colorBand,
+.tileRight .colorBand {
+  height: 100%;
+  width: 22%;
+  min-width: 10px;
+  flex-direction: column;
+}
+
+.houseRow {
+  display: inline-flex;
+  gap: 1.5px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tileLeft .houseRow,
+.tileRight .houseRow {
+  flex-direction: column;
+}
+
+.housePip {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border: 1px solid #052e16;
+  border-radius: 1px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.hotelPip {
+  width: 10px;
+  height: 8px;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  border: 1px solid #fef08a;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.tileBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 1.5px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tileName {
+  font-size: clamp(7px, 1.05vw, 10.5px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #102035;
+  word-break: keep-all;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.tilePrice {
+  font-size: clamp(6.5px, 0.92vw, 9.5px);
+  font-weight: 700;
+  color: #475569;
+  line-height: 1;
+}
+
+.tileIcon {
+  width: clamp(11px, 1.8vw, 18px);
+  height: clamp(11px, 1.8vw, 18px);
+  color: #1c3a5e;
+  opacity: 0.9;
+}
+
+.chanceMark {
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 2vw, 20px);
+  font-weight: 900;
+  color: #c9581a;
+  line-height: 1;
+}
+
+.cornerEmoji {
+  font-family: var(--font-serif);
+  font-size: clamp(12px, 2.2vw, 22px);
+  font-weight: 900;
+  color: #0e6b4e;
+  letter-spacing: 0.5px;
+}
+
+.ownerBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  pointer-events: none;
+}
+
+.mortgageStamp {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: rgba(185, 28, 28, 0.9);
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 1px 3px;
+  border-radius: 3px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.tileMortgaged {
+  background: linear-gradient(180deg, #e5e0d4 0%, #d4cec0 100%);
+  opacity: 0.88;
+}
+
+.tileHighlight {
+  box-shadow: inset 0 0 0 2.5px #d4af37, 0 0 12px rgba(212, 175, 55, 0.6);
+  z-index: 5;
+}
+
+.tileActive {
+  box-shadow: inset 0 0 0 2.5px #0e6b4e, 0 0 12px rgba(14, 107, 78, 0.55);
+  z-index: 6;
+}
+
+.tokenCluster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.tokenBadge {
+  width: clamp(16px, 2.3vw, 22px);
+  height: clamp(16px, 2.3vw, 22px);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.tokenInJail {
+  outline: 2px dashed #111827;
+  outline-offset: -2px;
+}
+
+/* Center Tabletop Arena */
+.centerArena {
+  grid-column: 2 / 11;
+  grid-row: 2 / 11;
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 253, 245, 0.45) 0%, rgba(205, 224, 210, 0.1) 55%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(14, 107, 78, 0.035) 0px,
+      rgba(14, 107, 78, 0.035) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(145deg, #dcebe0 0%, #c8dfd0 52%, #bdd7c6 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(8px, 2.2%, 22px);
+  color: var(--navy-900);
+  overflow: hidden;
+}
+
+.centerFrame {
+  position: absolute;
+  inset: 8px;
+  border: 1.5px solid rgba(14, 107, 78, 0.32);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.centerTopRow {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.deckSlot {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: clamp(9px, 1.15vw, 11.5px);
+  font-weight: 700;
+  border: 1.5px dashed rgba(18, 38, 64, 0.32);
+  background: rgba(252, 250, 244, 0.65);
+  color: var(--navy-800);
+  box-shadow: 0 2px 6px rgba(11, 25, 44, 0.08);
+}
+
+.deckChance {
+  border-color: rgba(201, 88, 26, 0.5);
+  color: #9a3412;
+}
+
+.deckCommunity {
+  border-color: rgba(14, 107, 78, 0.5);
+  color: #0e6b4e;
+}
+
+.centerEmblem {
+  text-align: center;
+  z-index: 2;
+}
+
+.brandTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 2.8vw, 28px);
+  font-weight: 900;
+  color: var(--navy-900);
+  letter-spacing: 3px;
+  margin: 0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.brandSub {
+  font-size: clamp(8.5px, 1.05vw, 11px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--emerald-700);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.turnBanner {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 25, 44, 0.9);
+  color: var(--ivory-100);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 6px 16px rgba(7, 17, 30, 0.26);
+  font-size: clamp(11px, 1.3vw, 13.5px);
+  font-weight: 600;
+}
+
+.diceArena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.eventTicker {
+  width: 94%;
+  max-width: 390px;
+  background: rgba(252, 250, 244, 0.88);
+  border: 1px solid rgba(18, 38, 64, 0.16);
+  border-radius: 10px;
+  padding: 7px 11px;
+  text-align: center;
+  font-size: clamp(10px, 1.2vw, 12.5px);
+  line-height: 1.4;
+  color: var(--navy-900);
+  box-shadow: 0 4px 12px rgba(11, 25, 44, 0.08);
+  z-index: 2;
+}
+
+.aiThoughtBox {
+  margin-top: 4px;
+  font-size: clamp(9.5px, 1.1vw, 11.5px);
+  color: var(--emerald-700);
+  font-weight: 600;
+}
+
+.zoomControls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 15;
+}
+
+.zoomBtn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(11, 25, 44, 0.85);
+  color: var(--ivory-100);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.poolBadge {
+  font-size: clamp(9px, 1.05vw, 11px);
+  font-weight: 700;
+  color: #92400e;
+  background: rgba(254, 243, 199, 0.9);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+@media (max-width: 767px) {
+  .boardViewport {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .tileName {
+    font-size: 7.5px;
+  }
+
+  .tilePrice {
+    font-size: 6.5px;
+  }
+}

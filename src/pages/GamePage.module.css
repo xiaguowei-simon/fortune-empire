@@ -1,0 +1,131 @@
+.gameShell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(7, 17, 30, 0.88);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.scenarioBanner {
+  background: linear-gradient(90deg, rgba(14, 107, 78, 0.35), rgba(212, 175, 55, 0.22));
+  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  color: #fcfaf4;
+  text-align: center;
+}
+
+.mainLayout {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 310px;
+  gap: 14px;
+  align-items: start;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100dvh - 84px);
+  overflow-y: auto;
+}
+
+.centerCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.actionCard {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 290px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.logRow {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(7, 17, 30, 0.56);
+  border-left: 3px solid rgba(212, 175, 55, 0.45);
+  color: #e2e8f0;
+}
+
+.mobileDock {
+  display: none;
+}
+
+.mobilePlayersStrip {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .mainLayout {
+    grid-template-columns: 1fr;
+    padding: 8px 8px calc(86px + var(--safe-bottom));
+    gap: 10px;
+  }
+
+  .leftCol {
+    display: none;
+  }
+
+  .rightCol {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mobilePlayersStrip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    width: 100%;
+    padding: 2px 2px 4px;
+  }
+
+  .mobileDock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    padding: 10px 12px calc(10px + var(--safe-bottom));
+    background: rgba(7, 17, 30, 0.96);
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    backdrop-filter: blur(10px);
+  }
+}

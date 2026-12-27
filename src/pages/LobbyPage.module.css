@@ -1,0 +1,205 @@
+.lobbyRoot {
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  padding: calc(18px + var(--safe-top)) 16px calc(36px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.skylineBg {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 240px;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroBoardCard {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 38px);
+  background:
+    radial-gradient(circle at 86% 24%, rgba(212, 175, 55, 0.2), transparent 44%),
+    radial-gradient(circle at 14% 84%, rgba(14, 107, 78, 0.34), transparent 48%),
+    linear-gradient(140deg, #132c4c 0%, #0b192c 58%, #07111e 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.52);
+  box-shadow: 0 22px 54px rgba(3, 8, 17, 0.56);
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(14, 107, 78, 0.3);
+  border: 1px solid rgba(52, 211, 153, 0.36);
+  color: #a7f3d0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 900;
+  margin: 12px 0 4px;
+  letter-spacing: 3px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f4dc91 65%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSubtitle {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--gold-400);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.heroDesc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #cbd5e1;
+  max-width: 520px;
+}
+
+.primaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tabletopShowcase {
+  background: linear-gradient(155deg, #dcebe0 0%, #c6dece 100%);
+  border-radius: 16px;
+  padding: 18px;
+  border: 2px solid #d4af37;
+  color: var(--navy-900);
+  box-shadow: 0 14px 32px rgba(4, 10, 20, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deedStrip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.miniDeed {
+  background: #fcfaf4;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbb98e;
+  box-shadow: 0 3px 8px rgba(11, 25, 44, 0.14);
+}
+
+.miniDeedBand {
+  height: 10px;
+}
+
+.miniDeedBody {
+  padding: 6px;
+  text-align: center;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.modeCard {
+  text-align: left;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(18, 38, 64, 0.92), rgba(10, 22, 39, 0.96));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: var(--ivory-100);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.modeCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.78);
+  box-shadow: var(--shadow-gold);
+}
+
+.modeTag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-400);
+  letter-spacing: 1px;
+}
+
+.modeTitle {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.modeDesc {
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.55;
+}
+
+.studyBar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.studyBtn {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(14, 107, 78, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: var(--ivory-100);
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.studyBtn:hover {
+  background: rgba(14, 107, 78, 0.28);
+  border-color: rgba(212, 175, 55, 0.65);
+}
+
+@media (max-width: 860px) {
+  .heroBoardCard {
+    grid-template-columns: 1fr;
+  }
+
+  .modeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .studyBar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
